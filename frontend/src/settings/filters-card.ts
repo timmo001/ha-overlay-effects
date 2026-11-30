@@ -1,0 +1,330 @@
+/**
+ * The card that sets where the overlay stays off (paths) and what has to be
+ * true for it to show (conditions), and saves both with
+ * `overlay_effects.set_filters`.
+ */
+import { css, html, LitElement, nothing, type PropertyValues } from "lit";
+import type { Hass, VisibilityCondition } from "../ha.ts";
+
+const SWITCH = "switch.overlay_effects";
+
+/**
+ * The Home Assistant release that has the `visibility_conditions` selector.
+ * Releases before it get a YAML editor instead. Leave it undefined until the
+ * selector is released.
+ */
+const VISIBILITY_SELECTOR_SINCE: string | undefined = undefined;
+
+const atLeast = (version: string, since: string) => {
+  const have = version.split(".").map((part) => Number.parseInt(part, 10));
+  const want = since.split(".").map((part) => Number.parseInt(part, 10));
+
+  for (let i = 0; i < want.length; i++) {
+    const difference = (have[i] ?? 0) - (want[i] ?? 0);
+
+    if (difference !== 0) return difference > 0;
+  }
+
+  return true;
+};
+
+/**
+ * Makes sure `ha-selector` is defined. Custom cards on a dashboard in view
+ * mode can't count on it, so build an entities card's editor, which imports
+ * it. Returns false when it still isn't there.
+ */
+const ensureSelector = async () => {
+  if (customElements.get("ha-selector") !== undefined) return true;
+
+  const helpers = await window.loadCardHelpers?.();
+
+  if (helpers === undefined) return false;
+
+  const card = helpers.createCardElement({ type: "entities", entities: [] });
+  const cardClass = card.constructor as { getConfigElement?: () => unknown };
+
+  await cardClass.getConfigElement?.();
+
+  return customElements.get("ha-selector") !== undefined;
+};
+
+const stringsOf = (value: unknown): string[] =>
+  Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+
+const conditionsOf = (value: unknown): VisibilityCondition[] =>
+  Array.isArray(value)
+    ? value.filter(
+        (item): item is VisibilityCondition =>
+          typeof item === "object" && item !== null,
+      )
+    : [];
+
+class OverlayEffectsFiltersCard extends LitElement {
+  static properties = {
+    hass: { attribute: false },
+    _paths: { state: true },
+    _conditions: { state: true },
+    _selectorReady: { state: true },
+    _saving: { state: true },
+    _conditionsYaml: { state: true },
+    _conditionsError: { state: true },
+  };
+
+  declare hass?: Hass;
+  declare private _paths: string[];
+  declare private _conditions: VisibilityCondition[];
+  declare private _selectorReady: boolean | undefined;
+  declare private _saving: boolean;
+  declare private _conditionsYaml: string;
+  declare private _conditionsError: string | undefined;
+
+  private _dirty = false;
+  private _yamlSeeded = false;
+
+  static styles = css`
+    :host {
+      display: block;
+    }
+    ha-card {
+      padding: 16px;
+    }
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 1rem;
+    }
+    p {
+      margin: 0 0 8px;
+      color: var(--secondary-text-color);
+    }
+    .path {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .path > :first-child {
+      flex: 1;
+    }
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+    .error {
+      color: var(--error-color);
+    }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      box-sizing: border-box;
+      font-family: var(--code-font-family, monospace);
+    }
+  `;
+
+  constructor() {
+    super();
+    this._paths = [];
+    this._conditions = [];
+    this._saving = false;
+    this._conditionsYaml = "";
+  }
+
+  setConfig() {
+    // No options
+  }
+
+  getCardSize() {
+    return 6;
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    void ensureSelector().then((ready) => {
+      this._selectorReady = ready;
+      void this._seedYaml();
+    });
+  }
+
+  protected willUpdate(changed: PropertyValues) {
+    if (!changed.has("hass") || this._dirty) return;
+
+    const attributes = this.hass?.states[SWITCH]?.attributes;
+
+    this._paths = stringsOf(attributes?.exclude_paths);
+    this._conditions = conditionsOf(attributes?.conditions);
+    void this._seedYaml();
+  }
+
+  /** Fills the YAML box once, for when there's no selector to show the conditions. */
+  private async _seedYaml() {
+    if (this._selectorReady !== false || this._yamlSeeded || this.hass === undefined) {
+      return;
+    }
+
+    this._yamlSeeded = true;
+
+    const { stringify } = await import("yaml");
+
+    this._conditionsYaml =
+      this._conditions.length > 0 ? stringify(this._conditions) : "";
+  }
+
+  private get _isAdmin() {
+    return this.hass?.user?.is_admin === true;
+  }
+
+  private get _hasConditionsSelector() {
+    return (
+      VISIBILITY_SELECTOR_SINCE !== undefined &&
+      this.hass !== undefined &&
+      atLeast(this.hass.config.version, VISIBILITY_SELECTOR_SINCE)
+    );
+  }
+
+  private _setPaths(paths: string[]) {
+    this._dirty = true;
+    this._paths = paths;
+  }
+
+  private _setConditions(conditions: VisibilityCondition[]) {
+    this._dirty = true;
+    this._conditions = conditions;
+  }
+
+  private async _save() {
+    if (this.hass === undefined) return;
+
+    this._saving = true;
+
+    try {
+      await this.hass.callService("overlay_effects", "set_filters", {
+        exclude_paths: this._paths.filter((path) => path.trim() !== ""),
+        conditions: this._conditions,
+      });
+      this._dirty = false;
+    } finally {
+      this._saving = false;
+    }
+  }
+
+  private async _yamlChanged(ev: Event) {
+    const text = (ev.target as HTMLTextAreaElement).value;
+    const { parse } = await import("yaml");
+
+    this._conditionsYaml = text;
+
+    try {
+      const parsed: unknown = parse(text) ?? [];
+
+      this._setConditions(conditionsOf(parsed));
+      this._conditionsError = undefined;
+    } catch (error) {
+      this._conditionsError = String(error);
+    }
+  }
+
+  private _renderPath(path: string, index: number) {
+    const change = (value: string) =>
+      this._setPaths(this._paths.map((p, i) => (i === index ? value : p)));
+    const remove = () =>
+      this._setPaths(this._paths.filter((_, i) => i !== index));
+
+    return html`
+      <div class="path">
+        ${this._selectorReady
+          ? html`<ha-selector
+              .hass=${this.hass}
+              .selector=${{ navigation: {} }}
+              .value=${path}
+              .disabled=${!this._isAdmin}
+              @value-changed=${(ev: CustomEvent<{ value: string }>) =>
+                change(ev.detail.value ?? "")}
+            ></ha-selector>`
+          : html`<ha-textfield
+              .value=${path}
+              .disabled=${!this._isAdmin}
+              @input=${(ev: Event) =>
+                change((ev.target as HTMLInputElement).value)}
+            ></ha-textfield>`}
+        ${this._isAdmin
+          ? html`<ha-button appearance="plain" @click=${remove}>
+              Remove
+            </ha-button>`
+          : nothing}
+      </div>
+    `;
+  }
+
+  private _renderConditions() {
+    if (this._selectorReady && this._hasConditionsSelector) {
+      return html`<ha-selector
+        .hass=${this.hass}
+        .selector=${{ visibility_conditions: {} }}
+        .value=${this._conditions}
+        .disabled=${!this._isAdmin}
+        @value-changed=${(ev: CustomEvent<{ value: VisibilityCondition[] }>) =>
+          this._setConditions(ev.detail.value ?? [])}
+      ></ha-selector>`;
+    }
+
+    if (this._selectorReady) {
+      return html`<ha-selector
+        .hass=${this.hass}
+        .selector=${{ object: {} }}
+        .value=${this._conditions}
+        .disabled=${!this._isAdmin}
+        @value-changed=${(ev: CustomEvent<{ value: unknown }>) =>
+          this._setConditions(conditionsOf(ev.detail.value))}
+      ></ha-selector>`;
+    }
+
+    return html`
+      <textarea
+        .value=${this._conditionsYaml}
+        ?disabled=${!this._isAdmin}
+        @change=${this._yamlChanged}
+      ></textarea>
+      ${this._conditionsError
+        ? html`<p class="error">${this._conditionsError}</p>`
+        : nothing}
+    `;
+  }
+
+  protected render() {
+    if (this._selectorReady === undefined) return nothing;
+
+    return html`
+      <ha-card>
+        <h3>Excluded paths</h3>
+        <p>
+          The overlay stays off on these pages and everything under them. Use *
+          for any text within one part, such as /dashboard-*.
+        </p>
+        ${this._paths.map((path, index) => this._renderPath(path, index))}
+        ${this._isAdmin
+          ? html`<ha-button
+              appearance="plain"
+              @click=${() => this._setPaths([...this._paths, ""])}
+            >
+              Add path
+            </ha-button>`
+          : nothing}
+        <h3>Conditions</h3>
+        <p>
+          The overlay only shows while all of these are met.
+        </p>
+        ${this._renderConditions()}
+        ${this._isAdmin
+          ? html`<div class="actions">
+              <ha-button @click=${this._save} .disabled=${this._saving}>
+                Save
+              </ha-button>
+            </div>`
+          : html`<p>Only administrators can change these.</p>`}
+      </ha-card>
+    `;
+  }
+}
+
+customElements.define("overlay-effects-filters-card", OverlayEffectsFiltersCard);
