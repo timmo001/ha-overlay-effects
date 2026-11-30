@@ -4,6 +4,11 @@
  * strategy by the tag `ll-strategy-section-<name>`.
  */
 class OverlayEffectsSectionStrategy extends HTMLElement {
+  /** What the section picker previews and adds. */
+  static async getStubConfig() {
+    return { type: "custom:overlay-effects" };
+  }
+
   static async generate() {
     return {
       type: "grid",
