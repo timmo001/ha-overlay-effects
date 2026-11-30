@@ -9,7 +9,12 @@ class OverlayEffectsSectionStrategy extends HTMLElement {
       type: "grid",
       cards: [
         { type: "heading", heading: "Overlay effects" },
-        { type: "tile", entity: "switch.overlay_effects" },
+        {
+          type: "tile",
+          entity: "switch.overlay_effects",
+          // Same height as the select tiles, so the grid lines up
+          features: [{ type: "toggle" }],
+        },
         {
           type: "tile",
           entity: "select.overlay_effects_effect",
