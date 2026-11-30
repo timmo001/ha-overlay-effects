@@ -8,24 +8,43 @@ import type { Hass, VisibilityCondition } from "../ha.ts";
 
 const SWITCH = "switch.overlay_effects";
 
+/** How long to wait for a release to load the conditions selector. */
+const PROBE_TIMEOUT = 2000;
+
+let conditionsSelectorProbe: Promise<boolean> | undefined;
+
 /**
- * The Home Assistant release that has the `visibility_conditions` selector.
- * Releases before it get a YAML editor instead. Leave it undefined until the
- * selector is released.
+ * Whether this release has the `visibility_conditions` selector. A hidden
+ * `ha-selector` asks for it, which loads its element on releases that have
+ * one; older releases load nothing, so it times out. Checked once per page.
  */
-const VISIBILITY_SELECTOR_SINCE: string | undefined = undefined;
+const hasConditionsSelector = (hass: Hass) => {
+  conditionsSelectorProbe ??= (async () => {
+    const tag = "ha-selector-visibility_conditions";
 
-const atLeast = (version: string, since: string) => {
-  const have = version.split(".").map((part) => Number.parseInt(part, 10));
-  const want = since.split(".").map((part) => Number.parseInt(part, 10));
+    if (customElements.get(tag) !== undefined) return true;
 
-  for (let i = 0; i < want.length; i++) {
-    const difference = (have[i] ?? 0) - (want[i] ?? 0);
+    const probe = Object.assign(document.createElement("ha-selector"), {
+      hass,
+      selector: { visibility_conditions: {} },
+    });
 
-    if (difference !== 0) return difference > 0;
-  }
+    probe.hidden = true;
+    document.body.append(probe);
 
-  return true;
+    try {
+      await Promise.race([
+        customElements.whenDefined(tag),
+        new Promise((resolve) => setTimeout(resolve, PROBE_TIMEOUT)),
+      ]);
+
+      return customElements.get(tag) !== undefined;
+    } finally {
+      probe.remove();
+    }
+  })();
+
+  return conditionsSelectorProbe;
 };
 
 /**
@@ -67,6 +86,7 @@ class OverlayEffectsFiltersCard extends LitElement {
     _paths: { state: true },
     _conditions: { state: true },
     _selectorReady: { state: true },
+    _conditionsSelector: { state: true },
     _saving: { state: true },
     _conditionsYaml: { state: true },
     _conditionsError: { state: true },
@@ -76,12 +96,15 @@ class OverlayEffectsFiltersCard extends LitElement {
   declare private _paths: string[];
   declare private _conditions: VisibilityCondition[];
   declare private _selectorReady: boolean | undefined;
+  /** Whether this release has the conditions selector; undefined while checking. */
+  declare private _conditionsSelector: boolean | undefined;
   declare private _saving: boolean;
   declare private _conditionsYaml: string;
   declare private _conditionsError: string | undefined;
 
   private _dirty = false;
   private _yamlSeeded = false;
+  private _probing = false;
 
   static styles = css`
     :host {
@@ -147,6 +170,17 @@ class OverlayEffectsFiltersCard extends LitElement {
   }
 
   protected willUpdate(changed: PropertyValues) {
+    if (
+      this._selectorReady === true &&
+      this.hass !== undefined &&
+      !this._probing
+    ) {
+      this._probing = true;
+      void hasConditionsSelector(this.hass).then((found) => {
+        this._conditionsSelector = found;
+      });
+    }
+
     if (!changed.has("hass") || this._dirty) return;
 
     const attributes = this.hass?.states[SWITCH]?.attributes;
@@ -172,14 +206,6 @@ class OverlayEffectsFiltersCard extends LitElement {
 
   private get _isAdmin() {
     return this.hass?.user?.is_admin === true;
-  }
-
-  private get _hasConditionsSelector() {
-    return (
-      VISIBILITY_SELECTOR_SINCE !== undefined &&
-      this.hass !== undefined &&
-      atLeast(this.hass.config.version, VISIBILITY_SELECTOR_SINCE)
-    );
   }
 
   private _setPaths(paths: string[]) {
@@ -257,7 +283,12 @@ class OverlayEffectsFiltersCard extends LitElement {
   }
 
   private _renderConditions() {
-    if (this._selectorReady && this._hasConditionsSelector) {
+    // Still checking which editor this release has
+    if (this._selectorReady && this._conditionsSelector === undefined) {
+      return nothing;
+    }
+
+    if (this._selectorReady && this._conditionsSelector) {
       return html`<ha-selector
         .hass=${this.hass}
         .selector=${{ visibility_conditions: {} }}
