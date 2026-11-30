@@ -53,8 +53,7 @@ export const createScene = async (): Promise<OverlayScene | undefined> => {
   let last = 0;
 
   const layOut = () => {
-    const aspect = innerWidth / innerHeight;
-    const box = boxFor(aspect);
+    const box = boxFor(innerWidth, innerHeight);
 
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight, false);

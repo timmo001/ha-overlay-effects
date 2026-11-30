@@ -34,10 +34,13 @@ export interface ParticleBox {
   readonly depth: number;
 }
 
-/** A box as tall as the screen is wide, scaled so the screen is 3 units tall. */
-export const boxFor = (aspect: number): ParticleBox => ({
-  width: 3 * aspect,
-  height: 3,
+/**
+ * A box the size of the screen in CSS pixels, so particles keep the same size
+ * and speed on every screen. Depth only orders and fades them.
+ */
+export const boxFor = (width: number, height: number): ParticleBox => ({
+  width,
+  height,
   depth: 0.9,
 });
 
@@ -120,6 +123,9 @@ export const particlesFor = (
   const spriteMap = new CanvasTexture(canvas);
 
   spriteMap.colorSpace = SRGBColorSpace;
+  // Premultiplied, so the clear edges don't blend in black as the sprite
+  // shrinks and turn small white particles grey
+  spriteMap.premultiplyAlpha = true;
 
   const look = texture(spriteMap);
   const ownSeed = seed.toAttribute();
@@ -130,22 +136,21 @@ export const particlesFor = (
   });
 
   const at = position.toAttribute();
-  // Further back is fainter, as if through the air
-  const nearness = mix(float(0.35), float(1), smoothstep(-1.2, 0.9, at.z));
+  // Further back is a little fainter, as if through the air
+  const nearness = mix(float(0.7), float(1), smoothstep(-1.2, 0.9, at.z));
 
   const glint = sin(time.mul(2.4).add(ownSeed.mul(40)))
     .mul(0.5)
     .add(0.5);
 
   material.positionNode = at;
-  // Most are small and a few are large, as snow and confetti fall
-  material.scaleNode = mix(
-    float(effect.size[0]),
-    float(effect.size[1]),
-    ownSeed.pow(2.5),
-  );
+  // Spread evenly, so no handful of particles dwarfs the rest
+  material.scaleNode = mix(float(effect.size[0]), float(effect.size[1]), ownSeed);
   material.rotationNode = time.mul(effect.spin).mul(ownSeed.sub(0.5).mul(2));
-  material.colorNode = look.rgb.mul(colour.toAttribute());
+  // The texture is premultiplied, so divide by its alpha to get the true colour back
+  material.colorNode = look.rgb
+    .div(look.a.max(0.001))
+    .mul(colour.toAttribute());
   material.opacityNode = look.a.mul(nearness).mul(effect.twinkle ? glint : 1);
 
   const sprite = new Sprite(material);

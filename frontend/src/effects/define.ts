@@ -14,15 +14,15 @@ export const isEffectId = (value: unknown): value is EffectId =>
 
 export interface Effect {
   readonly id: EffectId;
-  /** How many particles for a screen 4.2 units wide. */
+  /** How many particles on screen at once. */
   readonly count: number;
   /** Each particle takes one of these. */
   readonly colours: readonly string[];
-  /** The smallest and largest particle, in scene units, where the screen is 3 tall. */
+  /** The smallest and largest particle, in CSS pixels, spread evenly between them. */
   readonly size: readonly [number, number];
-  /** How fast they fall, in scene units a second. Below 0, they rise. */
+  /** How fast they fall, in CSS pixels a second. Below 0, they rise. */
   readonly speed: number;
-  /** How far they sway from side to side. */
+  /** How fast they sway from side to side, in CSS pixels a second. */
   readonly drift: number;
   /** How fast they turn, in radians a second. */
   readonly spin: number;
