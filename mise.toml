@@ -1,0 +1,44 @@
+# The pinned tools and tasks for this integration and its frontend. CI runs
+# build and test.
+min_version = "2025.1.0"
+
+[tools]
+python = "3.14.10"
+uv = "0.13.10"
+node = "26.13.1"
+pnpm = "12.23.0"
+
+[tasks.install]
+description = "Install the Python and frontend dependencies"
+run = [
+  "uv sync --frozen",
+  "pnpm --dir frontend install --frozen-lockfile",
+]
+
+[tasks.lint]
+description = "Lint and check formatting with Ruff"
+depends = ["install"]
+run = ["uv run --no-sync ruff check", "uv run --no-sync ruff format --check"]
+
+[tasks.format]
+description = "Format and fix lint findings with Ruff"
+depends = ["install"]
+run = ["uv run --no-sync ruff format", "uv run --no-sync ruff check --fix"]
+
+[tasks.build]
+description = "Build custom_components/overlay_effects/www/overlay.js"
+depends = ["install"]
+run = "pnpm --dir frontend build"
+
+[tasks.test]
+description = "Run the integration and frontend tests"
+depends = ["install"]
+run = [
+  "uv run --no-sync pytest",
+  "pnpm --dir frontend test",
+  "pnpm --dir frontend typecheck",
+]
+
+[tasks.check]
+description = "Lint, build and test"
+depends = ["lint", "build", "test"]
