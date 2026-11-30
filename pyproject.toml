@@ -1,6 +1,6 @@
 [project]
 name = "ha-overlay-effects"
-version = "0.2.0"
+version = "0.2.1"
 description = "Falling snow, leaves, confetti and sparkle over every Home Assistant page"
 readme = "README.md"
 license = "Apache-2.0"

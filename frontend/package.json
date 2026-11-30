@@ -1,6 +1,6 @@
 {
   "name": "ha-overlay-effects-frontend",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "The overlay and settings cards for the Overlay effects integration",
