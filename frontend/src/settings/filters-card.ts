@@ -16,19 +16,19 @@ const PROBE_TIMEOUT = 2000;
 let conditionsSelectorProbe: Promise<boolean> | undefined;
 
 /**
- * Whether this release has the `visibility_conditions` selector. A hidden
+ * Whether this release has the `ui_condition` selector. A hidden
  * `ha-selector` asks for it, which loads its element on releases that have
  * one; older releases load nothing, so it times out. Checked once per page.
  */
 const hasConditionsSelector = (hass: Hass) => {
   conditionsSelectorProbe ??= (async () => {
-    const tag = "ha-selector-visibility_conditions";
+    const tag = "ha-selector-ui_condition";
 
     if (customElements.get(tag) !== undefined) return true;
 
     const probe = Object.assign(document.createElement("ha-selector"), {
       hass,
-      selector: { visibility_conditions: {} },
+      selector: { ui_condition: {} },
     });
 
     probe.hidden = true;
@@ -330,7 +330,7 @@ class OverlayEffectsFiltersCard extends LitElement {
     if (this._selectorReady && this._conditionsSelector) {
       return html`<ha-selector
         .hass=${this.hass}
-        .selector=${{ visibility_conditions: {} }}
+        .selector=${{ ui_condition: {} }}
         .value=${this._conditions}
         .disabled=${!this._isAdmin}
         @value-changed=${(ev: CustomEvent<{ value: VisibilityCondition[] }>) =>

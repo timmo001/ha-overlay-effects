@@ -30,7 +30,7 @@ A Home Assistant custom integration (`custom_components/overlay_effects`) that d
 ## Frontend behaviour
 
 - Conditions use the frontend's `subscribeVisibility` card helper when it exists, and are skipped on releases without it.
-- The conditions editor checks once per page whether the `visibility_conditions` selector exists, and shows a YAML editor when it doesn't.
+- The conditions editor checks once per page whether the `ui_condition` selector exists, and shows a YAML editor when it doesn't.
 - three.js only loads the first time the overlay has to show.
 
 ## Rollout

@@ -76,7 +76,7 @@ So `/lovelace` included with `/*/cameras` excluded shows it on every view of the
 
 Conditions use the same format as dashboard visibility conditions, such as a state, a user or a location. The overlay only shows while all of them are met.
 
-This needs a Home Assistant release that gives custom code the `subscribeVisibility` helper from `loadCardHelpers()`. On older releases the conditions are saved but skipped, so the overlay follows the switch and the paths alone. Releases with the `visibility_conditions` selector also give you the dashboard's condition editor in the settings card, and older ones show a YAML editor instead.
+This needs a Home Assistant release that gives custom code the `subscribeVisibility` helper from `loadCardHelpers()`. On older releases the conditions are saved but skipped, so the overlay follows the switch and the paths alone. Releases with the `ui_condition` selector also give you the dashboard's condition editor in the settings card, and older ones show a YAML editor instead.
 
 ## Building from source
 
