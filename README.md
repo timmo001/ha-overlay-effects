@@ -4,12 +4,16 @@ Falling snow, leaves, confetti or sparkle over every Home Assistant page, drawn 
 
 The overlay lets clicks through, stops while the tab is hidden, and stays off if your browser asks for reduced motion.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
-### HACS
+### Marketplace (Recommended)
 
-1. Add this repository to HACS as a custom repository, with the **Integration** category
-2. Select **Install** on Overlay effects
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=timmo001&repository=ha-overlay-effects&category=integration)
+
+1. Open the repository in the Marketplace with the button above, or search for **Overlay effects** in the Marketplace
+2. Select **Install**
 3. Restart Home Assistant
 
 ### Manual
@@ -17,9 +21,13 @@ The overlay lets clicks through, stops while the tab is hidden, and stays off if
 1. Copy `custom_components/overlay_effects` into your `config/custom_components` folder
 2. Restart Home Assistant
 
+<!-- ha-marketplace:exclude-end -->
+
 ## Setup
 
-Go to **Settings** > **Devices & services** > **Add integration** and pick **Overlay effects**. There is nothing to configure when adding it. Reload your browser tab afterwards, as the overlay loads with the page.
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=overlay_effects)
+
+Use the button above, or go to **Settings** > **Devices & services** > **Add integration** and pick **Overlay effects**. There is nothing to configure when adding it. Reload your browser tab afterwards, as the overlay loads with the page.
 
 The **Overlay effects** device has four entities:
 
@@ -32,7 +40,7 @@ The **Overlay effects** device has four entities:
 
 ## Settings on a dashboard
 
-The paths and conditions have their own card. Show the settings with a section strategy, in any dashboard that uses sections:
+The paths and conditions have their own card. To show the settings in a dashboard that uses sections, add a section and pick **Overlay effects** under **Community sections**, or add it in YAML:
 
 ```yaml
 sections:
@@ -40,7 +48,7 @@ sections:
       type: custom:overlay-effects
 ```
 
-Or make a whole dashboard of them, by editing a new dashboard in the raw configuration editor:
+Or make a whole dashboard of them: pick **Overlay effects** when adding a new dashboard, or use this in the raw configuration editor:
 
 ```yaml
 strategy:
