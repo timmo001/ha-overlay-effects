@@ -1,0 +1,9 @@
+set_filters:
+  fields:
+    exclude_paths:
+      selector:
+        text:
+          multiple: true
+    conditions:
+      selector:
+        object:

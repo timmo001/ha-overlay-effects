@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Overlay effects",
+        "description": "Draw snow, leaves, confetti or sparkle over every page. You choose the effect, amount and size with the entities on the device page."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Overlay effects is already set up."
+    }
+  },
+  "entity": {
+    "select": {
+      "effect": {
+        "name": "Effect",
+        "state": {
+          "snow": "Snow",
+          "leaves": "Leaves",
+          "confetti": "Confetti",
+          "sparkle": "Sparkle"
+        }
+      },
+      "amount": {
+        "name": "Amount",
+        "state": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      },
+      "size": {
+        "name": "Size",
+        "state": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_filters": {
+      "name": "Set filters",
+      "description": "Sets the pages the overlay stays off and the conditions it needs to show. Administrators only.",
+      "fields": {
+        "exclude_paths": {
+          "name": "Excluded paths",
+          "description": "Pages to leave alone. A path matches itself and everything under it, and * matches any text within one part, such as /config or /dashboard-*/cameras."
+        },
+        "conditions": {
+          "name": "Conditions",
+          "description": "Dashboard visibility conditions that must all be met for the overlay to show."
+        }
+      }
+    }
+  }
+}

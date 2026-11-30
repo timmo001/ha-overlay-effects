@@ -1,0 +1,14 @@
+{
+  "domain": "overlay_effects",
+  "name": "Overlay effects",
+  "codeowners": ["@timmo001"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/timmo001/ha-overlay-effects",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/timmo001/ha-overlay-effects/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
