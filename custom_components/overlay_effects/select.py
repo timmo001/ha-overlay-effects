@@ -10,8 +10,8 @@ from .const import DEVICE_INFO, DOMAIN, EFFECTS, LEVELS
 
 SELECTS = (
     ("effect", EFFECTS, EFFECTS[0]),
-    ("amount", LEVELS, "medium"),
-    ("size", LEVELS, "medium"),
+    ("amount", LEVELS, "low"),
+    ("size", LEVELS, "low"),
 )
 
 

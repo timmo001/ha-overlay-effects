@@ -27,8 +27,8 @@ The **Overlay effects** device has four entities:
 | --- | --- |
 | `switch.overlay_effects` | Turns the overlay on and off |
 | `select.overlay_effects_effect` | Snow, leaves, confetti or sparkle |
-| `select.overlay_effects_amount` | Low, medium or high number of particles |
-| `select.overlay_effects_size` | Low, medium or high particle size |
+| `select.overlay_effects_amount` | Low, medium or high number of particles. Starts on low |
+| `select.overlay_effects_size` | Low, medium or high particle size. Starts on low |
 
 ## Settings on a dashboard
 

@@ -38,7 +38,7 @@ interface Choice {
 let root: HomeAssistantElement & { hass: Hass };
 let switchOn = false;
 let excludePaths: string[] = [];
-let choice: Choice = { effect: "snow", amount: 1, size: 1 };
+let choice: Choice = { effect: "snow", amount: amount.low, size: size.low };
 let conditionsResult: Visibility = "visible";
 let conditionsKey = "[]";
 let conditionsToken = 0;
@@ -164,8 +164,8 @@ const choiceFrom = (states: HassEntities): Choice => {
 
   return {
     effect: isEffectId(effect) ? effect : "snow",
-    amount: isLevel(amountState) ? amount[amountState] : amount.medium,
-    size: isLevel(sizeState) ? size[sizeState] : size.medium,
+    amount: isLevel(amountState) ? amount[amountState] : amount.low,
+    size: isLevel(sizeState) ? size[sizeState] : size.low,
   };
 };
 
