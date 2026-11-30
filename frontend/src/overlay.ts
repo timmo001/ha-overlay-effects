@@ -17,7 +17,7 @@ import {
   type VisibilityCondition,
   type VisibilitySubscription,
 } from "./ha.ts";
-import { pathMatches } from "./paths.ts";
+import { pathAllowed } from "./paths.ts";
 import type { OverlayScene } from "./render/scene.ts";
 import "./settings/dashboard-strategy.ts";
 import "./settings/filters-card.ts";
@@ -37,6 +37,7 @@ interface Choice {
 
 let root: HomeAssistantElement & { hass: Hass };
 let switchOn = false;
+let includePaths: string[] = [];
 let excludePaths: string[] = [];
 let choice: Choice = { effect: "snow", amount: amount.low, size: size.low };
 let conditionsResult: Visibility = "visible";
@@ -68,7 +69,7 @@ const shouldShow = () =>
   switchOn &&
   !reducedMotion.matches &&
   !document.hidden &&
-  !excludePaths.some((pattern) => pathMatches(pattern, location.pathname)) &&
+  pathAllowed(location.pathname, includePaths, excludePaths) &&
   // "unknown" waits, so the effect never flashes on and off
   conditionsResult === "visible";
 
@@ -176,6 +177,7 @@ const start = async () => {
     const overlaySwitch = states[SWITCH];
 
     switchOn = overlaySwitch?.state === "on";
+    includePaths = strings(overlaySwitch?.attributes.include_paths);
     excludePaths = strings(overlaySwitch?.attributes.exclude_paths);
     choice = choiceFrom(states);
     // Each state change brings the latest hass, for conditions that read it directly

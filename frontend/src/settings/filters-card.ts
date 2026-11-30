@@ -8,6 +8,8 @@ import type { Hass, VisibilityCondition } from "../ha.ts";
 
 const SWITCH = "switch.overlay_effects";
 
+type PathKind = "include" | "exclude";
+
 /** How long to wait for a release to load the conditions selector. */
 const PROBE_TIMEOUT = 2000;
 
@@ -83,7 +85,8 @@ const conditionsOf = (value: unknown): VisibilityCondition[] =>
 class OverlayEffectsFiltersCard extends LitElement {
   static properties = {
     hass: { attribute: false },
-    _paths: { state: true },
+    _includePaths: { state: true },
+    _excludePaths: { state: true },
     _conditions: { state: true },
     _selectorReady: { state: true },
     _conditionsSelector: { state: true },
@@ -93,7 +96,8 @@ class OverlayEffectsFiltersCard extends LitElement {
   };
 
   declare hass?: Hass;
-  declare private _paths: string[];
+  declare private _includePaths: string[];
+  declare private _excludePaths: string[];
   declare private _conditions: VisibilityCondition[];
   declare private _selectorReady: boolean | undefined;
   /** Whether this release has the conditions selector; undefined while checking. */
@@ -147,7 +151,8 @@ class OverlayEffectsFiltersCard extends LitElement {
 
   constructor() {
     super();
-    this._paths = [];
+    this._includePaths = [];
+    this._excludePaths = [];
     this._conditions = [];
     this._saving = false;
     this._conditionsYaml = "";
@@ -185,7 +190,8 @@ class OverlayEffectsFiltersCard extends LitElement {
 
     const attributes = this.hass?.states[SWITCH]?.attributes;
 
-    this._paths = stringsOf(attributes?.exclude_paths);
+    this._includePaths = stringsOf(attributes?.include_paths);
+    this._excludePaths = stringsOf(attributes?.exclude_paths);
     this._conditions = conditionsOf(attributes?.conditions);
     void this._seedYaml();
   }
@@ -208,9 +214,18 @@ class OverlayEffectsFiltersCard extends LitElement {
     return this.hass?.user?.is_admin === true;
   }
 
-  private _setPaths(paths: string[]) {
+  private _setPaths(kind: PathKind, paths: string[]) {
     this._dirty = true;
-    this._paths = paths;
+
+    if (kind === "include") {
+      this._includePaths = paths;
+    } else {
+      this._excludePaths = paths;
+    }
+  }
+
+  private _pathsOf(kind: PathKind) {
+    return kind === "include" ? this._includePaths : this._excludePaths;
   }
 
   private _setConditions(conditions: VisibilityCondition[]) {
@@ -225,7 +240,8 @@ class OverlayEffectsFiltersCard extends LitElement {
 
     try {
       await this.hass.callService("overlay_effects", "set_filters", {
-        exclude_paths: this._paths.filter((path) => path.trim() !== ""),
+        include_paths: this._includePaths.filter((path) => path.trim() !== ""),
+        exclude_paths: this._excludePaths.filter((path) => path.trim() !== ""),
         conditions: this._conditions,
       });
       this._dirty = false;
@@ -250,11 +266,34 @@ class OverlayEffectsFiltersCard extends LitElement {
     }
   }
 
-  private _renderPath(path: string, index: number) {
+  private _renderPaths(kind: PathKind) {
+    const paths = this._pathsOf(kind);
+
+    return html`
+      ${paths.map((path, index) => this._renderPath(kind, path, index))}
+      ${this._isAdmin
+        ? html`<ha-button
+            appearance="plain"
+            @click=${() => this._setPaths(kind, [...paths, ""])}
+          >
+            Add path
+          </ha-button>`
+        : nothing}
+    `;
+  }
+
+  private _renderPath(kind: PathKind, path: string, index: number) {
+    const paths = this._pathsOf(kind);
     const change = (value: string) =>
-      this._setPaths(this._paths.map((p, i) => (i === index ? value : p)));
+      this._setPaths(
+        kind,
+        paths.map((p, i) => (i === index ? value : p)),
+      );
     const remove = () =>
-      this._setPaths(this._paths.filter((_, i) => i !== index));
+      this._setPaths(
+        kind,
+        paths.filter((_, i) => i !== index),
+      );
 
     return html`
       <div class="path">
@@ -327,20 +366,19 @@ class OverlayEffectsFiltersCard extends LitElement {
 
     return html`
       <ha-card>
+        <h3>Included paths</h3>
+        <p>
+          The overlay only shows on these pages and everything under them.
+          Leave it empty to show it everywhere. Use * for any text within one
+          part, such as /dashboard-*.
+        </p>
+        ${this._renderPaths("include")}
         <h3>Excluded paths</h3>
         <p>
-          The overlay stays off on these pages and everything under them. Use *
-          for any text within one part, such as /dashboard-*.
+          The overlay stays off on these pages and everything under them, even
+          when they're included.
         </p>
-        ${this._paths.map((path, index) => this._renderPath(path, index))}
-        ${this._isAdmin
-          ? html`<ha-button
-              appearance="plain"
-              @click=${() => this._setPaths([...this._paths, ""])}
-            >
-              Add path
-            </ha-button>`
-          : nothing}
+        ${this._renderPaths("exclude")}
         <h3>Conditions</h3>
         <p>
           The overlay only shows while all of these are met.

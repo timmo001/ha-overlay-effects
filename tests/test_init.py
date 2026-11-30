@@ -18,7 +18,11 @@ async def test_filters_survive_reload(
     await hass.services.async_call(
         DOMAIN,
         "set_filters",
-        {"exclude_paths": ["/config"], "conditions": [{"condition": "screen"}]},
+        {
+            "include_paths": ["/lovelace"],
+            "exclude_paths": ["/config"],
+            "conditions": [{"condition": "screen"}],
+        },
         blocking=True,
     )
 
@@ -28,6 +32,7 @@ async def test_filters_survive_reload(
     await hass.async_block_till_done()
 
     state = hass.states.get(SWITCH)
+    assert state.attributes["include_paths"] == ["/lovelace"]
     assert state.attributes["exclude_paths"] == ["/config"]
     assert state.attributes["conditions"] == [{"condition": "screen"}]
 

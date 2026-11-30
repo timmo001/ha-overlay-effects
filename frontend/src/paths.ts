@@ -17,3 +17,23 @@ export const pathMatches = (pattern: string, path: string): boolean => {
     ),
   );
 };
+
+/**
+ * Whether the overlay may show on `path`: on an included page, or anywhere
+ * when nothing is included, and never on an excluded one. Blank entries are
+ * ignored, so an empty row in the settings doesn't include everything.
+ */
+export const pathAllowed = (
+  path: string,
+  include: readonly string[],
+  exclude: readonly string[],
+): boolean => {
+  const included = include.filter((pattern) => pattern.trim() !== "");
+  const excluded = exclude.filter((pattern) => pattern.trim() !== "");
+
+  return (
+    (included.length === 0 ||
+      included.some((pattern) => pathMatches(pattern, path))) &&
+    !excluded.some((pattern) => pathMatches(pattern, path))
+  );
+};

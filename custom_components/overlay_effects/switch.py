@@ -12,6 +12,7 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from .const import (
     CONF_CONDITIONS,
     CONF_EXCLUDE_PATHS,
+    CONF_INCLUDE_PATHS,
     DEVICE_INFO,
     DOMAIN,
     SIGNAL_FILTERS_CHANGED,
@@ -35,7 +36,9 @@ class OverlayEffectsSwitch(SwitchEntity, RestoreEntity):
     _attr_should_poll = False
     _attr_device_info = DEVICE_INFO
     # The overlay reads these from the state, and the recorder has no use for them
-    _unrecorded_attributes = frozenset({CONF_EXCLUDE_PATHS, CONF_CONDITIONS})
+    _unrecorded_attributes = frozenset(
+        {CONF_INCLUDE_PATHS, CONF_EXCLUDE_PATHS, CONF_CONDITIONS}
+    )
 
     def __init__(self, entry: ConfigEntry) -> None:
         """Initialize the switch."""
@@ -58,6 +61,7 @@ class OverlayEffectsSwitch(SwitchEntity, RestoreEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return where the overlay shows."""
         return {
+            CONF_INCLUDE_PATHS: self._entry.options.get(CONF_INCLUDE_PATHS, []),
             CONF_EXCLUDE_PATHS: self._entry.options.get(CONF_EXCLUDE_PATHS, []),
             CONF_CONDITIONS: self._entry.options.get(CONF_CONDITIONS, []),
         }

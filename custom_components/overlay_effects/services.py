@@ -10,6 +10,7 @@ import voluptuous as vol
 from .const import (
     CONF_CONDITIONS,
     CONF_EXCLUDE_PATHS,
+    CONF_INCLUDE_PATHS,
     DOMAIN,
     SERVICE_SET_FILTERS,
     SIGNAL_FILTERS_CHANGED,
@@ -17,6 +18,7 @@ from .const import (
 
 SET_FILTERS_SCHEMA = vol.Schema(
     {
+        vol.Optional(CONF_INCLUDE_PATHS): vol.All(cv.ensure_list, [cv.string]),
         vol.Optional(CONF_EXCLUDE_PATHS): vol.All(cv.ensure_list, [cv.string]),
         vol.Optional(CONF_CONDITIONS): vol.All(cv.ensure_list, [dict]),
     }
@@ -36,7 +38,7 @@ def async_register_set_filters(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
         changes = {
             key: call.data[key]
-            for key in (CONF_EXCLUDE_PATHS, CONF_CONDITIONS)
+            for key in (CONF_INCLUDE_PATHS, CONF_EXCLUDE_PATHS, CONF_CONDITIONS)
             if key in call.data
         }
         hass.config_entries.async_update_entry(

@@ -55,13 +55,18 @@ strategy:
   type: custom:overlay-effects
 ```
 
-Only administrators can save changes. Everyone else sees them read-only. You can also set them with the `overlay_effects.set_filters` action, which takes `exclude_paths` and `conditions`.
+Only administrators can save changes. Everyone else sees them read-only. You can also set them with the `overlay_effects.set_filters` action, which takes `include_paths`, `exclude_paths` and `conditions`.
 
-## Excluded paths
+## Included and excluded paths
 
-The overlay stays off on a page you list and everything under it. `*` matches any text within one part of the path.
+Both lists match a page you list and everything under it. `*` matches any text within one part of the path.
 
-| Path | Stays off on | Doesn't stay off on |
+- **Included paths:** when there are any, the overlay only shows on those pages. Leave the list empty to show it everywhere.
+- **Excluded paths:** the overlay stays off on these pages, even inside an included one.
+
+So `/lovelace` included with `/*/cameras` excluded shows it on every view of the `/lovelace` dashboard but its cameras view.
+
+| Path | Matches | Doesn't match |
 | --- | --- | --- |
 | `/config` | `/config`, `/config/integrations` | `/configurator` |
 | `/*/cameras` | `/lovelace/cameras`, `/home/cameras` | `/lovelace/rooms` |

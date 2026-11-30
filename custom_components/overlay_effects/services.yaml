@@ -1,6 +1,10 @@
 ---
 set_filters:
   fields:
+    include_paths:
+      selector:
+        text:
+          multiple: true
     exclude_paths:
       selector:
         text:

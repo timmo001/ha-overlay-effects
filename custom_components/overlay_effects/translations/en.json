@@ -42,8 +42,12 @@
   "services": {
     "set_filters": {
       "name": "Set filters",
-      "description": "Sets the pages the overlay stays off and the conditions it needs to show. Administrators only.",
+      "description": "Sets the pages the overlay shows on or stays off, and the conditions it needs to show. Administrators only.",
       "fields": {
+        "include_paths": {
+          "name": "Included paths",
+          "description": "Pages to show it on. Leave empty to show it everywhere. A path matches itself and everything under it, and * matches any text within one part, such as /lovelace or /dashboard-*."
+        },
         "exclude_paths": {
           "name": "Excluded paths",
           "description": "Pages to leave alone. A path matches itself and everything under it, and * matches any text within one part, such as /config or /dashboard-*/cameras."
