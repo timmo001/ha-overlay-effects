@@ -32,9 +32,19 @@ export interface CardHelpers {
   createCardElement: (config: Record<string, unknown>) => HTMLElement;
 }
 
+/** An entry in the frontend's list of custom strategies, which its pickers show. */
+export interface CustomStrategyEntry {
+  readonly type: string;
+  readonly strategyType: "dashboard" | "view" | "section";
+  readonly name?: string;
+  readonly description?: string;
+  readonly documentationURL?: string;
+}
+
 declare global {
   interface Window {
     loadCardHelpers?: () => Promise<CardHelpers>;
+    customStrategies?: CustomStrategyEntry[];
   }
 }
 

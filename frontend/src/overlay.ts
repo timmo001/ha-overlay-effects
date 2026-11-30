@@ -21,6 +21,7 @@ import { pathMatches } from "./paths.ts";
 import type { OverlayScene } from "./render/scene.ts";
 import "./settings/dashboard-strategy.ts";
 import "./settings/filters-card.ts";
+import "./settings/register.ts";
 import "./settings/section-strategy.ts";
 
 const SWITCH = "switch.overlay_effects";
