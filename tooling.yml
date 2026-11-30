@@ -1,0 +1,14 @@
+---
+# Tool releases this integration was last reviewed against. Upkeep's drift job
+# compares each with the newest release and hands a moved one to an agent to
+# review, with the note below.
+tools:
+  - repo: home-assistant/core
+    reviewed: 2026.11.3
+    review: Check the integration against the release's breaking changes and the developer blog. Cover config flows and single_config_entry, the switch and select entities with RestoreEntity and _unrecorded_attributes, the frontend integration's add_extra_js_url and remove_extra_js_url, http's StaticPathConfig and async_register_static_paths, and registering an action with an admin check. Raise homeassistant in hacs.json if the integration starts needing the release.
+  - repo: home-assistant/frontend
+    reviewed: "20261125.1"
+    review: Check frontend/src against the release. Cover window.loadCardHelpers and whether it's set outside dashboards, subscribeVisibility and its visible, hidden and unknown results, the visibility_conditions and navigation selectors in ha-selector, custom section and dashboard strategies (ll-strategy-section-*, ll-strategy-dashboard-*, getStubConfig and window.customStrategies), the tile card's toggle and select-options features, and the location-changed event navigate() fires.
+  - repo: mrdoob/three.js
+    reviewed: r187
+    review: Check frontend/src/render against the release's migration guide. Cover WebGPURenderer and its WebGL 2 fallback, SpriteNodeMaterial, the TSL nodes particles.ts uses (instancedArray, Fn, If, texture, uniform), compute passes, and CanvasTexture's premultiplyAlpha.
