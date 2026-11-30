@@ -1,6 +1,7 @@
 {
   "domain": "overlay_effects",
   "name": "Overlay effects",
+  "categories": ["media_entertainment"],
   "codeowners": ["@timmo001"],
   "config_flow": true,
   "dependencies": ["frontend", "http"],
