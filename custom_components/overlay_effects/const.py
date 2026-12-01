@@ -6,7 +6,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.util.hass_dict import HassKey
 
 DOMAIN = "overlay_effects"
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 
 # The whole folder is served, as the entry script imports its three.js chunk
 STATIC_URL = "/overlay_effects"
