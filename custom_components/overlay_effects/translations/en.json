@@ -24,17 +24,21 @@
       "amount": {
         "name": "Amount",
         "state": {
+          "very_low": "Very low",
           "low": "Low",
           "medium": "Medium",
-          "high": "High"
+          "high": "High",
+          "very_high": "Very high"
         }
       },
       "size": {
         "name": "Size",
         "state": {
-          "low": "Low",
+          "extra_small": "Extra small",
+          "small": "Small",
           "medium": "Medium",
-          "high": "High"
+          "large": "Large",
+          "extra_large": "Extra large"
         }
       }
     }

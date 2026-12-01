@@ -6,13 +6,16 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from .const import DEVICE_INFO, DOMAIN, EFFECTS, LEVELS
+from .const import AMOUNTS, DEVICE_INFO, DOMAIN, EFFECTS, SIZES
 
 SELECTS = (
     ("effect", EFFECTS, EFFECTS[0]),
-    ("amount", LEVELS, "low"),
-    ("size", LEVELS, "low"),
+    ("amount", AMOUNTS, "low"),
+    ("size", SIZES, "small"),
 )
+
+# Sizes were low, medium and high up to 0.2.1, so keep a saved choice
+RENAMED_SIZES = {"low": "small", "high": "large"}
 
 
 async def async_setup_entry(
@@ -44,8 +47,13 @@ class OverlayEffectsSelect(SelectEntity, RestoreEntity):
         """Restore the last choice."""
         await super().async_added_to_hass()
         last = await self.async_get_last_state()
-        if last is not None and last.state in self._attr_options:
-            self._attr_current_option = last.state
+        if last is None:
+            return
+        state = last.state
+        if self._attr_translation_key == "size":
+            state = RENAMED_SIZES.get(state, state)
+        if state in self._attr_options:
+            self._attr_current_option = state
 
     async def async_select_option(self, option: str) -> None:
         """Pick an option."""

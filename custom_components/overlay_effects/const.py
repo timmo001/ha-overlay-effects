@@ -25,7 +25,8 @@ SIGNAL_FILTERS_CHANGED = f"{DOMAIN}_filters_changed"
 
 # The frontend reads the same ids, so keep the two in step
 EFFECTS = ("snow", "leaves", "confetti", "sparkle")
-LEVELS = ("low", "medium", "high")
+AMOUNTS = ("very_low", "low", "medium", "high", "very_high")
+SIZES = ("extra_small", "small", "medium", "large", "extra_large")
 
 DEVICE_INFO = DeviceInfo(
     identifiers={(DOMAIN, DOMAIN)},

@@ -8,7 +8,7 @@ import {
 } from "home-assistant-js-websocket";
 import { effects } from "./effects/index.ts";
 import { isEffectId, type Effect, type EffectId } from "./effects/define.ts";
-import { amount, isLevel, size } from "./effects/presets.ts";
+import { amount, isAmount, isSize, size } from "./effects/presets.ts";
 import {
   whenConnected,
   type Hass,
@@ -39,7 +39,7 @@ let root: HomeAssistantElement & { hass: Hass };
 let switchOn = false;
 let includePaths: string[] = [];
 let excludePaths: string[] = [];
-let choice: Choice = { effect: "snow", amount: amount.low, size: size.low };
+let choice: Choice = { effect: "snow", amount: amount.low, size: size.small };
 let conditionsResult: Visibility = "visible";
 let conditionsKey = "[]";
 let conditionsToken = 0;
@@ -165,8 +165,8 @@ const choiceFrom = (states: HassEntities): Choice => {
 
   return {
     effect: isEffectId(effect) ? effect : "snow",
-    amount: isLevel(amountState) ? amount[amountState] : amount.low,
-    size: isLevel(sizeState) ? size[sizeState] : size.low,
+    amount: isAmount(amountState) ? amount[amountState] : amount.low,
+    size: isSize(sizeState) ? size[sizeState] : size.small,
   };
 };
 
