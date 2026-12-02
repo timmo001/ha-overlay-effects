@@ -1,4 +1,4 @@
-"""Draw snow, leaves, confetti or sparkle over every Home Assistant page."""
+"""Draw snow, leaves, confetti, sparkle and more over every Home Assistant page."""
 
 from homeassistant.components.frontend import add_extra_js_url, remove_extra_js_url
 from homeassistant.components.http import StaticPathConfig

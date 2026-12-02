@@ -5,7 +5,17 @@
  */
 
 /** The ids of the integration's effect select. */
-export const EFFECT_IDS = ["snow", "leaves", "confetti", "sparkle"] as const;
+export const EFFECT_IDS = [
+  "snow",
+  "leaves",
+  "confetti",
+  "sparkle",
+  "hearts",
+  "petals",
+  "stars",
+  "bubbles",
+  "fireflies",
+] as const;
 
 export type EffectId = (typeof EFFECT_IDS)[number];
 

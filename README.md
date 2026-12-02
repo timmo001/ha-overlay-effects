@@ -1,6 +1,6 @@
 # Overlay effects for Home Assistant
 
-Falling snow, leaves, confetti or sparkle over every Home Assistant page, drawn with three.js. You turn it on and pick the effect, amount and size with entities on the integration's device page, and choose the pages and conditions it stays off for.
+Falling snow, leaves, confetti, petals or stars, rising hearts, bubbles or fireflies, or sparkle over every Home Assistant page, drawn with three.js. You turn it on and pick the effect, amount and size with entities on the integration's device page, and choose the pages and conditions it stays off for.
 
 The overlay lets clicks through, stops while the tab is hidden, and stays off if your browser asks for reduced motion.
 
@@ -34,7 +34,7 @@ The **Overlay effects** device has four entities:
 | Entity | What it does |
 | --- | --- |
 | `switch.overlay_effects` | Turns the overlay on and off |
-| `select.overlay_effects_effect` | Snow, leaves, confetti or sparkle |
+| `select.overlay_effects_effect` | Snow, leaves, confetti, sparkle, hearts, petals, stars, bubbles or fireflies |
 | `select.overlay_effects_amount` | Very low, low, medium, high or very high number of particles. Starts on low |
 | `select.overlay_effects_size` | Extra small, small, medium, large or extra large particles. Starts on small |
 

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Overlay effects",
-        "description": "Draw snow, leaves, confetti or sparkle over every page. You choose the effect, amount and size with the entities on the device page."
+        "description": "Draw snow, leaves, confetti, sparkle and more over every page. You choose the effect, amount and size with the entities on the device page."
       }
     },
     "abort": {
@@ -18,7 +18,12 @@
           "snow": "Snow",
           "leaves": "Leaves",
           "confetti": "Confetti",
-          "sparkle": "Sparkle"
+          "sparkle": "Sparkle",
+          "hearts": "Hearts",
+          "petals": "Petals",
+          "stars": "Stars",
+          "bubbles": "Bubbles",
+          "fireflies": "Fireflies"
         }
       },
       "amount": {

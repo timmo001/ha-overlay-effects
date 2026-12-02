@@ -1,6 +1,6 @@
 # Overlay effects for Home Assistant
 
-A Home Assistant custom integration (`custom_components/overlay_effects`) that draws snow, leaves, confetti or sparkle over every page of the frontend. The integration serves a script it loads on every page and owns the settings as entities; the script in `frontend/` draws the effect with three.js and decides when it shows.
+A Home Assistant custom integration (`custom_components/overlay_effects`) that draws particle effects such as snow, leaves, confetti or sparkle over every page of the frontend. The integration serves a script it loads on every page and owns the settings as entities; the script in `frontend/` draws the effect with three.js and decides when it shows.
 
 ## Layout
 
