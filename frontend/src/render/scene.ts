@@ -3,9 +3,13 @@
  * three's WebGPURenderer, which falls back to WebGL 2 by itself. An
  * orthographic camera fits the particle box to the screen.
  */
+import {
+  type Particles,
+  particlesFor,
+  screenBox,
+} from "@timmo001/particles";
 import { OrthographicCamera, Scene, WebGPURenderer } from "three/webgpu";
 import type { Effect } from "../effects/define.ts";
-import { boxFor, type Particles, particlesFor } from "./particles.ts";
 
 export interface OverlayScene {
   /** Draws `effect` from now on, in place of the last one. */
@@ -53,7 +57,7 @@ export const createScene = async (): Promise<OverlayScene | undefined> => {
   let last = 0;
 
   const layOut = () => {
-    const box = boxFor(innerWidth, innerHeight);
+    const box = screenBox(innerWidth, innerHeight);
 
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight, false);
@@ -68,7 +72,8 @@ export const createScene = async (): Promise<OverlayScene | undefined> => {
       particles.dispose();
     }
 
-    particles = effect === undefined ? undefined : particlesFor(effect, box);
+    particles =
+      effect === undefined ? undefined : particlesFor(effect, { box });
 
     if (particles !== undefined) scene.add(particles.sprite);
   };

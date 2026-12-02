@@ -12,6 +12,7 @@
   "license": "Apache-2.0",
   "packageManager": "pnpm@12.23.0",
   "dependencies": {
+    "@timmo001/particles": "0.1.0",
     "home-assistant-js-websocket": "9.9.0",
     "lit": "3.3.3",
     "three": "0.187.0",

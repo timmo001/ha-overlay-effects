@@ -23,7 +23,12 @@
           "petals": "Petals",
           "stars": "Stars",
           "bubbles": "Bubbles",
-          "fireflies": "Fireflies"
+          "fireflies": "Fireflies",
+          "balloons": "Balloons",
+          "embers": "Embers",
+          "shooting_stars": "Shooting stars",
+          "fireworks": "Fireworks",
+          "rain": "Rain"
         }
       },
       "amount": {

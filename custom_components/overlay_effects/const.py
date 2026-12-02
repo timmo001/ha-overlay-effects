@@ -34,6 +34,11 @@ EFFECTS = (
     "stars",
     "bubbles",
     "fireflies",
+    "balloons",
+    "embers",
+    "shooting_stars",
+    "fireworks",
+    "rain",
 )
 AMOUNTS = ("very_low", "low", "medium", "high", "very_high")
 SIZES = ("extra_small", "small", "medium", "large", "extra_large")

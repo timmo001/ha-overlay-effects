@@ -10,8 +10,8 @@ A Home Assistant custom integration (`custom_components/overlay_effects`) that d
 - `custom_components/overlay_effects/services.py`: the admin-only `set_filters` action, which saves the paths and conditions in the entry's options
 - `custom_components/overlay_effects/www/`: the built frontend. Don't edit it by hand: run `mise run build` and commit the output
 - `frontend/src/overlay.ts`: follows the entities, the page path, reduced motion and hidden tabs, and starts or stops the scene
-- `frontend/src/render/`: the three.js scene and particles, adapted from Cardstock
-- `frontend/src/effects/`: each effect's colours, sizes in CSS pixels, motion and sprite, plus the amount and size presets
+- `frontend/src/render/`: the three.js scene, which draws particles from `@timmo001/particles` (timmo001/particles), shared with Cardstock
+- `frontend/src/effects/`: the select's effect ids, each mapped to an effect from `@timmo001/particles`, plus the amount and size presets. A new effect lands in that package first, then gets an id here, in `const.py` and in the translations
 - `frontend/src/settings/`: the section and dashboard strategies, their picker registration and the filters card
 - `tests/`: pytest with `pytest-homeassistant-custom-component`; `frontend/src/*.test.ts`: Vitest
 

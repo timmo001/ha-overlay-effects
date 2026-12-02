@@ -1,0 +1,5 @@
+---
+# Our own shared particles package is trusted from the moment it's released,
+# so its updates don't wait out pnpm's minimum release age.
+minimumReleaseAgeExclude:
+  - "@timmo001/particles"
