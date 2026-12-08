@@ -4,7 +4,7 @@
 # review, with the note below.
 tools:
   - repo: home-assistant/core
-    reviewed: 2026.12.0
+    reviewed: 2026.12.1
     review: Check the integration against the release's breaking changes and the developer blog. Cover config flows and single_config_entry, the switch and select entities with RestoreEntity and _unrecorded_attributes, the frontend integration's add_extra_js_url and remove_extra_js_url, http's StaticPathConfig and async_register_static_paths, and registering an action with an admin check. Raise homeassistant in hacs.json if the integration starts needing the release.
   - repo: home-assistant/frontend
     reviewed: "20261125.5"
