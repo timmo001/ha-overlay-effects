@@ -7,7 +7,7 @@ tools:
     reviewed: 2026.12.2
     review: Check the integration against the release's breaking changes and the developer blog. Cover config flows and single_config_entry, the switch and select entities with RestoreEntity and _unrecorded_attributes, the frontend integration's add_extra_js_url and remove_extra_js_url, http's StaticPathConfig and async_register_static_paths, and registering an action with an admin check. Raise homeassistant in hacs.json if the integration starts needing the release.
   - repo: home-assistant/frontend
-    reviewed: "20261125.5"
+    reviewed: "20261125.6"
     review: Check frontend/src against the release. Cover window.loadCardHelpers and whether it's set outside dashboards, subscribeVisibility and its visible, hidden and unknown results, the ui_condition and navigation selectors in ha-selector, custom section and dashboard strategies (ll-strategy-section-*, ll-strategy-dashboard-*, getStubConfig and window.customStrategies), the tile card's toggle and select-options features, and the location-changed event navigate() fires.
   - repo: mrdoob/three.js
     reviewed: r187
