@@ -1,7 +1,7 @@
 /**
  * The overlay's scene: one full-screen canvas that lets clicks through, on
- * three's WebGPURenderer, which falls back to WebGL 2 by itself. An
- * orthographic camera fits the particle box to the screen.
+ * three's WebGPURenderer, always with its WebGL 2 backend. An orthographic
+ * camera fits the particle box to the screen.
  */
 import {
   type Particles,
@@ -34,7 +34,14 @@ export const createScene = async (): Promise<OverlayScene | undefined> => {
     "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647;display:none";
   canvas.setAttribute("aria-hidden", "true");
 
-  const renderer = new WebGPURenderer({ canvas, alpha: true, antialias: true });
+  const renderer = new WebGPURenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    // Chromium cuts WebGPU canvases off on some Intel graphics:
+    // https://issues.chromium.org/issues/596340725
+    forceWebGL: true,
+  });
 
   try {
     await renderer.init();
