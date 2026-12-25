@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@timmo001/particles':
-        specifier: 0.1.0
-        version: 0.1.0(three@0.187.0)
+        specifier: 0.1.1
+        version: 0.1.1(three@0.187.0)
       home-assistant-js-websocket:
         specifier: 9.9.0
         version: 9.9.0
@@ -345,8 +345,8 @@ packages:
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
-  '@timmo001/particles@0.1.0':
-    resolution: {integrity: sha512-pWp5scCdNK3GIGxPvZzqR1KDBlquga5x1sD1WUAqq/9UxhgD+EE+433epAn/UPc9Imn+t74wV15wUvopVNvHoA==}
+  '@timmo001/particles@0.1.1':
+    resolution: {integrity: sha512-YXuIicZEK0ZuyQz5XHHacx7u+I5OZfVy1VxK6YwGncQOna9xY6t6f/zM5ZzeA0xSyKVu0KY0P8V3VNWJCdFjqg==}
     peerDependencies:
       three: '>=0.187.0'
 
@@ -870,7 +870,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@timmo001/particles@0.1.0(three@0.187.0)':
+  '@timmo001/particles@0.1.1(three@0.187.0)':
     dependencies:
       three: 0.187.0
 
