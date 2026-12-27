@@ -187,7 +187,7 @@ importers:
     dependencies:
       '@timmo001/particles':
         specifier: 0.1.1
-        version: 0.1.1(three@0.187.0)
+        version: 0.1.1(three@0.188.0)
       home-assistant-js-websocket:
         specifier: 9.11.0
         version: 9.11.0
@@ -195,8 +195,8 @@ importers:
         specifier: 3.3.3
         version: 3.3.3
       three:
-        specifier: 0.187.0
-        version: 0.187.0
+        specifier: 0.188.0
+        version: 0.188.0
       yaml:
         specifier: 2.9.1
         version: 2.9.1
@@ -789,8 +789,8 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  three@0.187.0:
-    resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
+  three@0.188.0:
+    resolution: {integrity: sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==}
 
   tinybench@6.2.5:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
@@ -1031,9 +1031,9 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@timmo001/particles@0.1.1(three@0.187.0)':
+  '@timmo001/particles@0.1.1(three@0.188.0)':
     dependencies:
-      three: 0.187.0
+      three: 0.188.0
 
   '@tweenjs/tween.js@23.1.3': {}
 
@@ -1297,7 +1297,7 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  three@0.187.0: {}
+  three@0.188.0: {}
 
   tinybench@6.2.5: {}
 
