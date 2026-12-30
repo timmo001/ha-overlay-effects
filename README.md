@@ -12,7 +12,7 @@ The overlay lets clicks through, stops while the tab is hidden, and stays off if
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=timmo001&repository=ha-overlay-effects&category=integration)
 
-1. Open the repository in the Marketplace with the button above, or search for **Overlay effects** in the Marketplace
+1. Open the repository in the Marketplace with the button above, or add `https://github.com/timmo001/ha-overlay-effects` as a custom repository of the type **Integration**
 2. Select **Install**
 3. Restart Home Assistant
 
